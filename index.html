@@ -52,7 +52,7 @@ function base(k){let p='<img width="905" height="2048" src="'+I[k]+'">';if(k==='
 if(ratio===1)return p+scene(49,313,808,1078,62,1078,1,true);
 let ph=Math.round(808/[1,.75,4/3,16/9,21/9][ratio]);return p+el(49,313,808,1078,'','background:#111;border-radius:62px')+scene(49,313+(1078-ph)/2,808,ph,6,ph,1,true)}
 let v=['video','drawer','vm','lut'].includes(k),x=k==='drawer'?433:132,h=v?1144:858,y=v?152:152,cut=({pm:623,vm:509,lut:422})[k]||h;
-if(!v&&ratio!==1){let nh=Math.round(642/[1,.75,4/3,16/9,21/9][ratio]);p+=el(x,y,642,h,'','border-radius:27px;background:#111');return p+scene(x,y+(h-nh)/2,642,nh,0,Math.min(nh,cut-(h-nh)/2),cut<h?.74:1)}
+if(!v&&ratio!==1){let bottom=k==='pm'?776:y+h,span=bottom-y,nh=Math.min(span,Math.round(642/[1,.75,4/3,16/9,21/9][ratio]));p+=el(x,y,642,span,'','border-radius:'+(bottom<h?'28px 28px 0 0':'27px')+';background:#111');return p+scene(x,y+(span-nh)/2,642,nh,0,nh,bottom<h?.82:1)}
 return p+scene(x,y,642,h,28,cut,cut<h?.74:1)}
 const title=(t,f)=>'<div class="grip"></div><div class="title"><strong>'+t+'</strong>'+btn('关闭',f)+'</div>',panel=(h,b)=>'<section class="panel" style="height:'+h+'px">'+b+'</section>',opts=(a,v,f)=>'<div class="options">'+a.map((s,i)=>btn(s,f(i),v===i?'on':'')).join('')+'</div>',toggle=(a,b,on,f)=>'<div class="line"><div>'+a+'<div class="dim">'+b+'</div></div>'+btn('',f,'toggle '+(on?'yes':'')).replace('<button','<button aria-label="'+a+'"')+'</div>',tag=(s,x=165,y=183,w=575)=>el(x,y,w,76,s,'background:#161a1dd9;border-radius:42px;text-align:center;color:white;font-size:32px;line-height:76px');
 function camera(v){let y=v?1330:1030,sy=v?1760:1640;
